@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Offline</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--bg:#f6f7f6;--card:#fff;--text:#17211f;--mut:#5d6b68;--line:#dde3e1;--acc:#0f766e}
+@media(prefers-color-scheme:dark){:root{--bg:#101514;--card:#192120;--text:#e8efed;--mut:#94a5a1;--line:#2b3634;--acc:#14877d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,#setup,#chat,form{width:100%;max-width:760px;margin:0 auto;padding:10px 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:18px;margin:0}
+button,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:9px 12px}
+button{cursor:pointer}button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled,textarea:disabled{opacity:.5;cursor:default}
+#setup{display:grid;gap:8px}
+#status{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+progress{width:100%;accent-color:var(--acc)}
+#chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);align-self:flex-start;max-width:90%}
+.msg.user{align-self:flex-end;background:var(--acc);border-color:var(--acc);color:#fff}
+form{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;min-width:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>AI Offline</h1><button id="clear" type="button">Hapus chat</button></header>
+<section id="setup">
+  <select id="model" aria-label="Pilih model">
+    <option value="Qwen2.5-0.5B-Instruct-q4f32_1-MLC">Ringan: Qwen 0.5B (HP, jawaban sederhana)</option>
+    <option value="gemma3-1b-it-q4f16_1-MLC" selected>Sedang: Gemma 3 1B (disarankan)</option>
+    <option value="Qwen2.5-1.5B-Instruct-q4f32_1-MLC">Besar: Qwen 1.5B (laptop)</option>
+  </select>
+  <button id="load" class="main" type="button">Unduh / muat model</button>
+  <progress id="bar" max="1" value="0" hidden></progress>
+  <div id="status" role="status">Pertama kali butuh internet (unduhan ratusan MB, pakai Wi-Fi). Setelah itu bisa offline.</div>
+</section>
+<main id="chat" aria-live="polite"></main>
+<form id="form">
+  <textarea id="input" rows="2" placeholder="Tulis pesan…" disabled></textarea>
+  <button id="send" class="main" disabled>Kirim</button>
+</form>
+<script type="module" src="app.js"></script>
+</body>
+</html>
